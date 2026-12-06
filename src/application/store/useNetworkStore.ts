@@ -73,7 +73,6 @@ export const useNetworkStore = create<NetworkState>()(
             awaitingFirstJoin = false;
             set({ phase: "in_room", roomCode: message.code, playerId: message.playerId, players: [...message.players], issue: null });
             useGameStore.getState().enterNetworkGame({
-              roomCode: message.code,
               hexGrid: message.hexGrid,
               snapshot: message.state,
               sink: (command) => client?.send({ type: "command", command }),

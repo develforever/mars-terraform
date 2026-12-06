@@ -1,0 +1,25 @@
+# Mars Terraform 1.0 — robocza definicja wydania
+
+Status: **robocza** (2026-12-06). Zaproponowana przez wykonawcę, przyjęta przez nadzorcę jako osąd, nie decyzja.
+Definicja wydania to kierunek projektu, więc ostatecznie potwierdza ją użytkownik. Do tego czasu praca idzie według niej.
+
+1.0 = każde kryterium poniżej spełnione i sprawdzone tak, jak opisuje kolumna „Jak sprawdzić”.
+
+| ID | Kryterium | Jak sprawdzić | Status (2026-12-06) |
+|----|-----------|---------------|---------------------|
+| K1 | Gra solo działa w każdym z 5 scenariuszy, od startu do ekranu zwycięstwa lub porażki, bez błędów w konsoli | e2e (Playwright): smoke każdego z 5 scenariuszy (start, ok. 60 ticków na maks. prędkości, zero błędów konsoli) + 1 e2e dochodzące do ekranu zwycięstwa (stan z fiksturą dev). Pełne ręczne przejścia nie są wymagane | BRAK (zadanie 2) |
+| K2 | Zapis i odczyt kolonii (IndexedDB) oraz eksport/import pliku zapisu działają w przeglądarce | e2e: zapis → odświeżenie → „Kontynuuj”; eksport pliku → import → ten sam stan | Testy jednostkowe są; e2e BRAK (zadanie 2) |
+| K3 | Generator `/generate`: mapa z ziarna, eksport JSON v2.0, gra na tej mapie w `/mars` | testy jednostkowe round-trip v2.0 + integracja w `/mars` | SPEŁNIONE |
+| K4 | Kooperacja 2–4 graczy w LAN: pokój, dołączenie linkiem, synchronizacja komend, wyjście i powrót do solo | test w przeglądarce w LAN + `npm run smoke` (F9-T5, F9-T7) | SPEŁNIONE |
+| K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | test ręczny użytkownika wg `HOSTING.md` | BRAK (u użytkownika) |
+| K6 | Pełny serwer (20 pokoi × 4 graczy, każdy gracz 5 komend/s): tick wszystkich pokoi p95 < 250 ms, snapshot < 256 KB, **wysyłka gospodarza ≤ 4 MB/s** | `roomLoad.test.ts` (CI) | SPEŁNIONE po F9-T8: 2,6 MB/s (przed 10,9 MB/s), p95 ticka ok. 4–6 ms |
+| K7 | Bramka jakości na `main`: lint 0 błędów i 0 ostrzeżeń, `tsc`, testy front i back, build, CI zielone | GitHub Actions | SPEŁNIONE |
+| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | BRAK (zadanie 3 bez tagu) |
+
+## Kolejność (decyzja z pełnomocnictwa, 2026-12-06)
+
+1. F9-T8: łączenie snapshotów + nazwa kolonii gościa (K6). Zrobione.
+2. e2e Playwright dla K1 i K2, po odwołaniu ograniczenia obciążenia PC.
+3. Przygotowanie K8 na gałęzi, bez tagu i bez publikacji.
+
+K5 i tag `v1.0.0` należą do użytkownika.

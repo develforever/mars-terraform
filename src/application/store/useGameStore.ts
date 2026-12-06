@@ -37,6 +37,7 @@ import { stepSimulation } from "../../domain/simulation/GameSimulation";
 import { applyCommand, type PlayerCommand } from "../../domain/simulation/PlayerCommands";
 import { LocalSaveService, type SavedGame } from "../service/localSaveService";
 import type { HexGridWire, NetworkSnapshot } from "../../domain/network/NetworkProtocol";
+import { generateLocalNames } from "../../domain/services/ColonyNameGenerator";
 
 export interface GameState {
   // Resources and colony state
@@ -154,7 +155,6 @@ export interface GameState {
    * gość buduje siatkę heksów z danych serwera.
    */
   enterNetworkGame: (args: {
-    roomCode: string;
     hexGrid: HexGridWire;
     snapshot: NetworkSnapshot;
     sink: (command: PlayerCommand) => void;
@@ -511,7 +511,7 @@ export const useGameStore = create<GameState>()(
         set({ defeatModalDismissed: true });
       },
 
-      enterNetworkGame: ({ roomCode, hexGrid, snapshot, sink, keepLocalWorld }) => {
+      enterNetworkGame: ({ hexGrid, snapshot, sink, keepLocalWorld }) => {
         let world: Partial<GameState> = {};
         if (!keepLocalWorld) {
           const grid = HexGrid.fromJSON(hexGrid);
@@ -522,7 +522,8 @@ export const useGameStore = create<GameState>()(
             decor: decorations,
             currentMapData: null,
             mapSeed: hexGrid.seed,
-            colonyName: roomCode,
+            // Własna nazwa, nie kod pokoju: po wyjściu gość gra dalej solo i zapisuje kolonię pod tą nazwą (F9-T8).
+            colonyName: generateLocalNames(1)[0] ?? "Mars Colony",
             currentScenarioId: null,
           };
           const centerHab = snapshot.placed.find((b) => b.id === "colony-center-hab");
