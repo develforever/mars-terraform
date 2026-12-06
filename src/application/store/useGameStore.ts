@@ -109,7 +109,6 @@ export interface GameState {
   remoteCommandSink: ((command: PlayerCommand) => void) | null;
 
   // Actions
-  setSun: (factor: number) => void;
   setColonyName: (name: string) => void;
   setDifficulty: (level: DifficultyLevel) => void;
   setGameMode: (mode: GameMode) => void;
@@ -361,10 +360,6 @@ export const useGameStore = create<GameState>()(
 
       return {
       ...getInitialGameState(),
-
-      setSun: (factor) => {
-        set({ sun: Math.max(0, Math.min(1, factor)) });
-      },
 
       setColonyName: (name) => {
         set({ colonyName: name });

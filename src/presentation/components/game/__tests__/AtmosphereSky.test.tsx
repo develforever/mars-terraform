@@ -16,9 +16,10 @@ vi.mock("../Sun", () => ({
 }));
 
 vi.mock("../../../../application/store/useGameStore", () => ({
-    useGameStore: <T,>(fn: (state: { setSun: () => void; terraforming: number; o2Accumulated: number; weather: { type: string; intensity: number; impactZones: unknown[] } }) => T) => {
+    useGameStore: <T,>(fn: (state: { tick: number; isPaused: boolean; terraforming: number; o2Accumulated: number; weather: { type: string; intensity: number; impactZones: unknown[] } }) => T) => {
         const state = {
-            setSun: vi.fn(),
+            tick: 0,
+            isPaused: false,
             terraforming: 25,
             o2Accumulated: 150,
             weather: { type: "clear", intensity: 0, impactZones: [] },

@@ -66,13 +66,12 @@ const roleCount = async (page: Page, role: string): Promise<number> => {
 };
 
 /**
- * Wspólny stan widoczny dla gracza: pasek zasobów i populacja (przycisk załogi). Bez dwóch wartości lokalnych:
- * nasłonecznienia (☀️, liczone z zegara renderu każdej przeglądarki) i nazwy kolonii (🏛, gość ma własną, F9-T8).
+ * Wspólny stan widoczny dla gracza: pasek zasobów z nasłonecznieniem (☀️ liczone z ticka serwera, `DayCycle`)
+ * i populacja (przycisk załogi). Bez nazwy kolonii (🏛): gość ma własną (F9-T8).
  */
 const visibleState = async (page: Page): Promise<string> => {
   const resources = (await page.locator(".bar").first().innerText())
     .replace(/\s+/g, " ")
-    .replace(/☀️\s*[\d.]+/, "☀️ (lokalne)")
     .replace(/🏛.*$/, "🏛 (lokalna nazwa)");
   const crew = await page.locator(".hud-dock").getByRole("button", { name: /Crew/ }).innerText();
   return `${resources} | ${crew.replace(/\s+/g, " ")}`;

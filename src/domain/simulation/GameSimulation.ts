@@ -1,3 +1,4 @@
+import { sunFactorAt } from "./DayCycle";
 import type { PlacedBuilding } from "../entities/Building";
 import type { Resources, ResourceCapacity, ResourceDelta } from "../entities/Resources";
 import type { AlienState } from "../entities/Alien";
@@ -68,6 +69,8 @@ export interface SimulationUpdate {
   emergencyLifeSupport: EmergencyLifeSupportState;
   tick: number;
   sol: number;
+  /** Nasłonecznienie w tym ticku, z `DayCycle` (stan wejściowy `sun` nie jest używany). */
+  sun: number;
   aliensDefeated: number;
   analyticsSnapshots: GameAnalyticsSnapshot[];
   o2Accumulated: number;
@@ -110,6 +113,7 @@ export const stepSimulation = (state: SimulationState, options: SimulationOption
 
   const currentTick = state.tick + 1;
   const currentSol = GameAnalyticsService.tickToSol(currentTick);
+  const currentSun = sunFactorAt(currentTick);
 
   // Przylot promu z kolonistami
   const shuttleResult = ColonistService.processShuttleArrival(state.population, currentTick);
@@ -121,7 +125,7 @@ export const stepSimulation = (state: SimulationState, options: SimulationOption
   const totalProductionModifier = productionModifier * currentMorale.productivityMultiplier;
 
   const tickResult = EconomyService.tick(
-    { resources: state.resources, capacity: state.capacity, sun: state.sun, alive: state.alive },
+    { resources: state.resources, capacity: state.capacity, sun: currentSun, alive: state.alive },
     degradedPlaced,
     BUILDING_DEFINITIONS,
     totalProductionModifier,
@@ -210,6 +214,7 @@ export const stepSimulation = (state: SimulationState, options: SimulationOption
     emergencyLifeSupport: tickResult.emergencyLifeSupport,
     tick: currentTick,
     sol: currentSol,
+    sun: currentSun,
     aliensDefeated: newAliensDefeated,
     analyticsSnapshots: updatedSnapshots,
     o2Accumulated: newO2Accumulated,

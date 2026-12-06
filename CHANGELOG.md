@@ -30,5 +30,16 @@ Release criteria (K1–K8) and how each is checked: [.docs/WERSJA-1.0.md](.docs/
 - Snapshots coalesced to at most one per 250 ms plus the tick: a full server uploads about 2.6 MB/s.
 - `npm run smoke -- <address>` checks that players can connect to an address.
 
+### Day cycle from the simulation tick
+- The sun (☀️, solar panel output) is computed from the simulation tick (`DayCycle`, one day = 180 ticks) instead of each browser's render clock. In co-op the server and every player see the same ☀️ (before: the server kept the value from room creation and each browser drew its own sun).
+- Solo economy: unchanged at speed 1 without pauses. At speed 2–4, after a pause or after loading a save, the day now advances with ticks, so the power and brownout pattern differs from before; the average over a full day is the same. Other resources are identical. Measured over 720 ticks with seeded randomness (average power / ticks with zero power):
+
+  | Fixture | Before, speed 1 | Before, speed 4 | Before, load at midday | After (any speed) |
+  |---|---|---|---|---|
+  | `mid-game` | 34.91 / 156 | 30.81 / 322 | 27.85 / 220 | 34.97 / 156 |
+  | `early-eco` | 4.30 / 376 | 5.10 / 439 | 2.78 / 429 | 4.33 / 378 |
+
+- Existing saves load as before; the stored `sun` value is replaced by the value for the save's tick on the next tick.
+
 ### Quality
 - 692 frontend and 140 backend unit tests (Vitest), 17 browser end-to-end tests (Playwright), lint with 0 errors and 0 warnings; all run in CI on every pull request.
