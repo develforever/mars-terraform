@@ -113,9 +113,10 @@ vi.mock("../../../../application/store/useUIStore", () => ({
 }));
 
 vi.mock("../../../../application/store/useGameStore", () => ({
-    useGameStore: <T,>(fn: (state: { setSun: () => void; weather: { type: string; intensity: number; impactZones: unknown[] }; alienState: { ships: unknown[]; groundUnits: unknown[]; wave: number }; gameMode: string; placed: unknown[]; hexGrid: { getCell: () => { worldY: number } } }) => T) => {
+    useGameStore: <T,>(fn: (state: { tick: number; isPaused: boolean; weather: { type: string; intensity: number; impactZones: unknown[] }; alienState: { ships: unknown[]; groundUnits: unknown[]; wave: number }; gameMode: string; placed: unknown[]; hexGrid: { getCell: () => { worldY: number } } }) => T) => {
         const state = {
-            setSun: () => {},
+            tick: 0,
+            isPaused: false,
             weather: { type: "clear", intensity: 0, impactZones: [] },
             alienState: { ships: [], groundUnits: [], wave: 0 },
             gameMode: "exploration",

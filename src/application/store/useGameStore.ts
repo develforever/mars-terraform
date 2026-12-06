@@ -34,6 +34,7 @@ import type { PlacedUnit } from "../../domain/entities/Unit";
 import { UNIT_IDS } from "../../domain/config/units";
 import type { RTSOrder } from "../../domain/services/RTSCommandService";
 import { stepSimulation } from "../../domain/simulation/GameSimulation";
+import { sunFactorAt } from "../../domain/simulation/DayCycle";
 import { applyCommand, type PlayerCommand } from "../../domain/simulation/PlayerCommands";
 import { LocalSaveService, type SavedGame } from "../service/localSaveService";
 import type { HexGridWire, NetworkSnapshot } from "../../domain/network/NetworkProtocol";
@@ -109,7 +110,6 @@ export interface GameState {
   remoteCommandSink: ((command: PlayerCommand) => void) | null;
 
   // Actions
-  setSun: (factor: number) => void;
   setColonyName: (name: string) => void;
   setDifficulty: (level: DifficultyLevel) => void;
   setGameMode: (mode: GameMode) => void;
@@ -298,7 +298,7 @@ function getInitialGameState(
     currentMapData: mapData ?? null,
     resources: initialResources,
     capacity: { ...INITIAL_COLONY_STATE.capacity, ...(startingCapacity ?? {}) },
-    sun: INITIAL_COLONY_STATE.sun,
+    sun: sunFactorAt(0),
     alive: INITIAL_COLONY_STATE.alive,
     colonyName: "",
     currentScenarioId: null,
@@ -361,10 +361,6 @@ export const useGameStore = create<GameState>()(
 
       return {
       ...getInitialGameState(),
-
-      setSun: (factor) => {
-        set({ sun: Math.max(0, Math.min(1, factor)) });
-      },
 
       setColonyName: (name) => {
         set({ colonyName: name });
@@ -753,7 +749,8 @@ export const useGameStore = create<GameState>()(
           waterLevel: loadedWaterLevel,
           difficulty: loadedDiff,
           gameMode: (gameState.gameMode as GameMode) ?? "exploration",
-          sun: gameState.sun ?? INITIAL_COLONY_STATE.sun,
+          // Pole `sun` zapisu ignorowane: ☀️ wynika z ticka (DayCycle), także dla starych zapisów.
+          sun: sunFactorAt(loadedTick),
           alienState: loadedAlienState,
           won: TerraformingService.isComplete(loadedTerraforming),
           isDevFixture: false,

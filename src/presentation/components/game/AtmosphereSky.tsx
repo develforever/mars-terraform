@@ -4,10 +4,9 @@ import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useGameStore } from "../../../application/store/useGameStore";
 import { WeatherService } from "../../../domain/services/WeatherService";
+import { sunAngle as sunAngleAt } from "../../../domain/simulation/DayCycle";
 import { Sun } from "./Sun";
 
-/** Full day/night cycle duration in seconds (real time). */
-const DAY_DURATION = 180;
 /** Orbit radius of the sun around the scene center. */
 const SUN_ORBIT_RADIUS = 800;
 /** Reusable vector for sun world position — updated every frame. */
@@ -21,7 +20,10 @@ export function AtmosphereSky() {
     const starsRef = useRef<THREE.Points>(null);
     const sunGroupRef = useRef<THREE.Group>(null);
 
-    const setSun = useGameStore((state) => state.setSun);
+    // Cykl dnia z ticka symulacji (DayCycle): render tylko interpoluje między tickami, nie liczy ☀️ ekonomii.
+    const tick = useGameStore((state) => state.tick) ?? 0;
+    const isPaused = useGameStore((state) => state.isPaused) ?? false;
+    const tickClock = useRef({ tick: Number.NaN, changedAt: 0, interval: 1 });
     const terraforming = useGameStore((state) => state.terraforming);
     const o2Accumulated = useGameStore((state) => state.o2Accumulated);
     const weather = useGameStore((state) => state.weather);
@@ -48,9 +50,18 @@ export function AtmosphereSky() {
     });
 
     useFrame((state, delta) => {
-        // --- Day/night cycle calculation ---
-        const t = (state.clock.elapsedTime % DAY_DURATION) / DAY_DURATION; // 0..1
-        const sunAngle = t * Math.PI * 2 - Math.PI / 2; // starts at dawn
+        // --- Day/night cycle: tick symulacji + ułamek ticka (płynny ruch słońca między tickami) ---
+        const now = state.clock.elapsedTime;
+        const clock = tickClock.current;
+        if (clock.tick !== tick) {
+            // Odstęp między tickami (prędkość gry lub tempo serwera); skok ticka (wczytanie zapisu) = start od zera.
+            const step = tick - clock.tick;
+            clock.interval = step === 1 ? THREE.MathUtils.clamp(now - clock.changedAt, 0.1, 2) : clock.interval;
+            clock.tick = tick;
+            clock.changedAt = now;
+        }
+        const fraction = isPaused ? 0 : Math.min(1, (now - clock.changedAt) / clock.interval);
+        const sunAngle = sunAngleAt(tick + fraction);
 
         SUN_POSITION.set(
             Math.cos(sunAngle) * SUN_ORBIT_RADIUS,
@@ -60,7 +71,6 @@ export function AtmosphereSky() {
 
         // dayFactor: 0 at midnight, 1 at noon (based on sun elevation)
         const dayFactor = Math.max(0, Math.sin(sunAngle + Math.PI / 2));
-        setSun(dayFactor);
 
         if (sunGroupRef.current) {
             sunGroupRef.current.position.copy(SUN_POSITION);
