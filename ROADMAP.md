@@ -87,6 +87,22 @@ Konfiguracja gotowa w kodzie; wdrożenie wykonuje człowiek według runbooka [`.
 - [x] **D19**: usunięte `vercel.json`, `render.yaml`, `Dockerfile*`, job CI `docker-api` i testy konfiguracji; produkcja = sam frontend w przeglądarce.
 - [ ] Follow-upy po wdrożeniu (CSP `connect-src` / `report-to`, HSTS przed domeną własną i inne): `.docs/faza-8/QUEUE.md` → „Follow-upy”.
 
+### Faza 9: gra sieciowa bez kont (kooperacja, self-host u gospodarza)
+- [x] F9-T1..T8: deterministyczna symulacja, komendy gracza, serwer WebSocket z pokojami, klient, bezpieczeństwo i CSP, `HOSTING.md`, łączenie snapshotów. Plan i dziennik: `.docs/faza-9/`.
+- [x] D9: brak katalogu serwerów (link od gospodarza), przegląd, gdy gracze zgłoszą potrzebę.
+
+### Wersja 1.0 — definicja wydania (obowiązuje od 2026-12-06)
+Kryteria K1–K8: `.docs/WERSJA-1.0.md`. Potwierdzone przez użytkownika słowami „definicja 1.0 ok, kontynuuj projekty”
+(2026-12-06, **przekazane przez nadzorcę**, sesja „Analiza projektów i sesji Claude”).
+- [ ] K1 Gra solo: 5 scenariuszy (e2e smoke) + 1 e2e do ekranu zwycięstwa.
+- [ ] K2 Zapis/odczyt kolonii i plik zapisu w przeglądarce (e2e).
+- [x] K3 Generator → JSON v2.0 → gra w `/mars`.
+- [x] K4 Kooperacja 2–4 graczy w LAN.
+- [ ] K5 Kooperacja przez tunel na 2 urządzeniach (test użytkownika).
+- [x] K6 Pełny serwer 20×4: tick p95 < 250 ms, snapshot < 256 KB, wysyłka gospodarza ≤ 4 MB/s (pomiar 2,6 MB/s).
+- [x] K7 Bramka jakości i CI zielone na `main`.
+- [ ] K8 Wydanie: `1.0.0`, `CHANGELOG.md`, aktualne README/HOSTING; tag `v1.0.0` = użytkownik.
+
 ---
 
 ## 3. Standardy Jakościowe Projektu
