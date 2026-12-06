@@ -10,8 +10,14 @@ import shutil
 import mathutils
 import bpy
 
-BLEND_FILE_DEFAULT = r"C:\Users\robert\Documents\mars-terraform.blend"
-PROJECT_ROOT = os.path.abspath(r"C:\Users\robert\code\mars-terraform")
+# Biblioteka .blend: zmienna MARS_BLEND_LIBRARY_PATH albo Dokumenty bieżącego użytkownika (jak w CLAUDE.md).
+BLEND_FILE_DEFAULT = os.environ.get(
+    "MARS_BLEND_LIBRARY_PATH", os.path.join(os.path.expanduser("~"), "Documents", "mars-terraform.blend")
+)
+# Katalog główny repozytorium z położenia skryptu (scripts/blender/); bez __file__ bieżący katalog.
+PROJECT_ROOT = (
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")) if "__file__" in globals() else os.getcwd()
+)
 BUILDINGS_OUT_DIR = os.path.join(PROJECT_ROOT, "public", "icons", "buildings")
 UNITS_OUT_DIR = os.path.join(PROJECT_ROOT, "public", "icons", "units")
 POI_OUT_DIR = os.path.join(PROJECT_ROOT, "public", "icons", "poi")

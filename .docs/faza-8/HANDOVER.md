@@ -35,7 +35,7 @@ Branch: `claude/compassionate-hawking-nc14kk` (sesja lokalna na Windows pracuje 
 
 ## Pułapki środowiska (lekcje)
 - **Worktree subagentów startują z `main`, nie z HEAD brancha.** W prompcie subagenta zawsze KROK 0: `git fetch origin <branch> && git reset --hard FETCH_HEAD`. Wymaga wcześniejszego push stanu.
-- **Hook sesji blokuje edycję głównego checkoutu** (`C:\Users\robert\code\mars-terraform`), gdzie jest wyciągnięty branch roboczy. Pracuj w worktree sesji (branch zresetowany do `origin/claude/compassionate-hawking-nc14kk`), push `git push origin HEAD:claude/compassionate-hawking-nc14kk`. Główny checkout potem `git pull`.
+- **Hook sesji blokuje edycję głównego checkoutu** (katalog repozytorium poza `.claude/worktrees/`), gdzie jest wyciągnięty branch roboczy. Pracuj w worktree sesji (branch zresetowany do `origin/claude/compassionate-hawking-nc14kk`), push `git push origin HEAD:claude/compassionate-hawking-nc14kk`. Główny checkout potem `git pull`.
 - **Cherry-pick commita, który robi `git rm --cached .env`, kasuje `.env` z dysku.** Przed takim scaleniem zrób kopię.
 - **Po zmianie `package-lock.json` zrób CZYSTE `npm ci` (usuń `node_modules`) przed Gate.** Inaczej stare paczki maskują brakujące zależności (T15: `@types/express`). Worktree sesji ma własne `node_modules`.
 - **Odrzucenie wywołania narzędzia nie zawsze cofa efekt.** Po przerwaniu sprawdź `git log origin/<branch>..HEAD` i `git status`.

@@ -19,8 +19,10 @@ from pathlib import Path
 import bpy
 import mathutils
 
-BLEND_FILE_DEFAULT = r"C:\Users\robert\Documents\mars-terraform.blend"
-PROJECT_ROOT = Path(r"C:\Users\robert\code\mars-terraform")
+# Biblioteka .blend: zmienna MARS_BLEND_LIBRARY_PATH albo Dokumenty bieżącego użytkownika (jak w CLAUDE.md).
+BLEND_FILE_DEFAULT = os.environ.get("MARS_BLEND_LIBRARY_PATH", str(Path.home() / "Documents" / "mars-terraform.blend"))
+# Katalog główny repozytorium z położenia skryptu (scripts/blender/); bez __file__ bieżący katalog.
+PROJECT_ROOT = Path(__file__).resolve().parents[2] if "__file__" in globals() else Path.cwd()
 MODELS_OUT_DIR = PROJECT_ROOT / "public" / "models" / "mars"
 MANIFEST_PATH = PROJECT_ROOT / "src" / "domain" / "config" / "assetManifest.json"
 

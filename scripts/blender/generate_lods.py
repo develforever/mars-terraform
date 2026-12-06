@@ -2,10 +2,10 @@
 scripts/blender/generate_lods.py
 
 Skrypt do audytu polycount oraz automatycznego generowania i eksportu uproszczonych siatek LOD1 (Level of Detail)
-z biblioteki C:\\Users\\robert\\Documents\\mars-terraform.blend za pomoca Blendera (CLI lub Blender MCP).
+z biblioteki %USERPROFILE%\\Documents\\mars-terraform.blend za pomoca Blendera (CLI lub Blender MCP).
 
 Uruchomienie CLI:
-  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b 'C:\\Users\\robert\\Documents\\mars-terraform.blend' -P scripts/blender/generate_lods.py
+  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b "$env:USERPROFILE\\Documents\\mars-terraform.blend" -P scripts/blender/generate_lods.py
 
 Opcjonalne argumenty CLI:
   --ratio=0.35
@@ -31,7 +31,8 @@ except ImportError:
 if "__file__" in globals():
     WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 else:
-    WORKSPACE_ROOT = Path(r"C:\Users\robert\code\mars-terraform")
+    # Bez __file__ (np. kod wklejony w konsoli Blendera): bieżący katalog = katalog główny repozytorium.
+    WORKSPACE_ROOT = Path.cwd()
 
 DEFAULT_OUTPUT_DIR = WORKSPACE_ROOT / "public" / "models" / "mars"
 MANIFEST_PATH = WORKSPACE_ROOT / "src" / "domain" / "config" / "assetManifest.json"

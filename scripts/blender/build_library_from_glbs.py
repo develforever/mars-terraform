@@ -8,7 +8,7 @@ Uruchomienie (headless):
   & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b -P scripts/blender/build_library_from_glbs.py
 
 Opcjonalny argument --blend-path:
-  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b -P scripts/blender/build_library_from_glbs.py -- --blend-path="C:\\Users\\robert\\Documents\\mars-terraform.blend"
+  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b -P scripts/blender/build_library_from_glbs.py -- --blend-path="$env:USERPROFILE\\Documents\\mars-terraform.blend"
 """
 
 import sys
@@ -26,7 +26,7 @@ except ImportError:
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 MODELS_DIR = WORKSPACE_ROOT / "public" / "models" / "mars"
-DEFAULT_TARGET_BLEND = Path(os.environ.get("MARS_BLEND_LIBRARY_PATH", "C:/Users/robert/Documents/mars-terraform.blend"))
+DEFAULT_TARGET_BLEND = Path(os.environ.get("MARS_BLEND_LIBRARY_PATH", str(Path.home() / "Documents" / "mars-terraform.blend")))
 
 
 def parse_args():
