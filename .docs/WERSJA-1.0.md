@@ -12,10 +12,10 @@ Zmiana kryteriów = decyzja użytkownika (kierunek projektu).
 | K2 | Zapis i odczyt kolonii (IndexedDB) oraz eksport/import pliku zapisu działają w przeglądarce | e2e: zapis → odświeżenie → „Kontynuuj”; eksport pliku → import → ten sam stan | SPEŁNIONE (2026-12-06): `e2e/k2-saves.spec.ts` w CI |
 | K3 | Generator `/generate`: mapa z ziarna, eksport JSON v2.0, gra na tej mapie w `/mars` | testy jednostkowe round-trip v2.0 + integracja w `/mars` | SPEŁNIONE |
 | K4 | Kooperacja 2–4 graczy w LAN: pokój, dołączenie linkiem, synchronizacja komend, wyjście i powrót do solo | test w przeglądarce w LAN + `npm run smoke` (F9-T5, F9-T7) | SPEŁNIONE |
-| K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | warunki z `HOSTING.md` §8; **zmiana sposobu (2026-12-06):** wykonanie na jednej maszynie przez tunel, przez nadzorcę, spec `e2e/k5-tunnel.spec.ts` (zob. niżej) | SPEŁNIONE (2026-12-06, wykonał nadzorca na jednej maszynie przez ngrok; z ograniczeniem niżej). Ponowne wykonanie po naprawie wspólnego cyklu dnia (☀️) |
+| K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | warunki z `HOSTING.md` §8; **zmiana sposobu (2026-12-06):** wykonanie na jednej maszynie przez tunel, przez nadzorcę, spec `e2e/k5-tunnel.spec.ts` (zob. niżej) | SPEŁNIONE (2026-12-06, wykonał nadzorca na jednej maszynie przez ngrok; z ograniczeniem niżej). Powtórka po naprawie wspólnego cyklu dnia (☀️): ZALICZONA (2026-12-06, ok. 18:20, `9be7310`) |
 | K6 | Pełny serwer (20 pokoi × 4 graczy, każdy gracz 5 komend/s): tick wszystkich pokoi p95 < 250 ms, snapshot < 256 KB, **wysyłka gospodarza ≤ 4 MB/s** | `roomLoad.test.ts` (CI) | SPEŁNIONE po F9-T8: 2,6 MB/s (przed 10,9 MB/s), p95 ticka ok. 4–6 ms |
 | K7 | Bramka jakości na `main`: lint 0 błędów i 0 ostrzeżeń, `tsc`, testy front i back, build, CI zielone | GitHub Actions | SPEŁNIONE |
-| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | PRZYGOTOWANE (2026-12-06): `1.0.0`, `CHANGELOG.md`, README i HOSTING (z instrukcją K5) aktualne; brak tagu `v1.0.0` (użytkownik, po K5) |
+| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | PRZYGOTOWANE (2026-12-06): `1.0.0`, `CHANGELOG.md`, README i HOSTING (z instrukcją K5) aktualne; brak tagu `v1.0.0` (użytkownik; K5 zaliczone) |
 
 ## Kolejność (decyzja z pełnomocnictwa, 2026-12-06)
 
@@ -43,3 +43,7 @@ Test nie sprawdza urządzenia mobilnego, innej przeglądarki/systemu ani innej s
 tunel ngrok 3.39 (plan darmowy). `npm run smoke` przez adres tunelu: OK. `e2e/k5-tunnel.spec.ts` (`K5_STOP_SECONDS=90`,
 150 s gry): 1 passed (3,7 min), z krokiem zatrzymania serwera, zero błędów konsoli. Porównanie rozjazdu bez ☀️ i nazwy
 kolonii (nasłonecznienie nie było wspólne; naprawa jako osobne zadanie, potem powtórka K5).
+
+**Powtórka (2026-12-06, ok. 18:20): ZALICZONA.** Po naprawie wspólnego cyklu dnia (PR #30), main = `9be7310`, ten sam sposób
+(nadzorca, `npm run host`, ngrok plan darmowy, jedna maszyna). `npm run smoke`: OK. `e2e/k5-tunnel.spec.ts`: 1 passed (3,7 min),
+z ☀️ w porównaniu rozjazdu (wykluczona tylko nazwa kolonii gościa) i z krokiem zatrzymania serwera. Ograniczenie jak wyżej.
