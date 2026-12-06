@@ -58,8 +58,9 @@ interface StoreWindow {
 }
 
 export const waitForGame = async (page: Page): Promise<void> => {
-  await page.waitForURL("**/mars**", { timeout: 20_000 });
-  await expect(page.locator(".hud-dock")).toBeVisible({ timeout: 20_000 });
+  // Pierwsze wejście w nowym kontekście (pusta pamięć podręczna, SwiftShader w CI) bywa wolne.
+  await page.waitForURL("**/mars**", { timeout: 45_000 });
+  await expect(page.locator(".hud-dock")).toBeVisible({ timeout: 45_000 });
   await page.waitForFunction(() => typeof (window as unknown as StoreWindow).useGameStore !== "undefined");
 };
 
