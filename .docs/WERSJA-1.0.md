@@ -1,7 +1,8 @@
 # Mars Terraform 1.0 — robocza definicja wydania
 
-Status: **robocza** (2026-12-06). Zaproponowana przez wykonawcę, przyjęta przez nadzorcę jako osąd, nie decyzja.
-Definicja wydania to kierunek projektu, więc ostatecznie potwierdza ją użytkownik. Do tego czasu praca idzie według niej.
+Status: **obowiązująca** od 2026-12-06. Zaproponowana przez wykonawcę; użytkownik potwierdził ją słowami
+„definicja 1.0 ok, kontynuuj projekty” (2026-12-06, **przekazane przez nadzorcę**, sesja „Analiza projektów i sesji Claude”).
+Zmiana kryteriów = decyzja użytkownika (kierunek projektu).
 
 1.0 = każde kryterium poniżej spełnione i sprawdzone tak, jak opisuje kolumna „Jak sprawdzić”.
 

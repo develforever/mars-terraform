@@ -28,7 +28,7 @@
 | F9-T5 | Klient: tryb sieciowy (same-origin `/ws`, tylko na serwerze gry; utwórz/dołącz kod, lobby, snapshoty, komendy, reconnect) | T4 | DONE(6fb5cf8) |
 | F9-T6 | Prywatność i bezpieczeństwo: `/privacy` (serwer gospodarza), nagłówki i CSP `connect-src 'self'` z serwera gry, logi bez danych, test obciążenia | T4 | DONE(cc240ca) |
 | F9-T7 | Instrukcja dla gospodarza (start, port, LAN / przekierowanie, tunel: Cloudflare quick tunnel / ngrok, link adres + kod) + smoke test 2 przeglądarek w LAN i przez tunel | T5, T6 | DONE(6cdfdb5) |
-| F9-T8 | Łączenie snapshotów po komendach (okno 250 ms, pierwsza komenda od razu, tick zastępuje zaległy) + nazwa kolonii gościa zamiast kodu pokoju; pomiar K6 przed/po | T7 | DONE |
+| F9-T8 | Łączenie snapshotów po komendach (okno 250 ms, pierwsza komenda od razu, tick zastępuje zaległy) + nazwa kolonii gościa zamiast kodu pokoju; pomiar K6 przed/po | T7 | DONE(81a9516) |
 
 ## Dziennik
 
@@ -47,3 +47,4 @@
 - 2026-12-06 · pełnomocnik · D9 · Decyzja z pełnomocnictwa (RULES.md §8): wariant A, brak katalogu serwerów; link od gospodarza. Przegląd, gdy realni gracze zgłoszą potrzebę. · —
 - 2026-12-06 · pełnomocnik · kolejność · Decyzja z pełnomocnictwa: (1) F9-T8, (2) e2e Playwright dla K1/K2 po odwołaniu ograniczenia obciążenia PC, (3) przygotowanie K8 na gałęzi bez tagu i publikacji. Pełny gate w CI na GitHubie; scalenie do main po zielonym CI w ramach tych trzech zadań. Robocza definicja 1.0: `.docs/WERSJA-1.0.md` (czeka na potwierdzenie użytkownika). · —
 - 2026-12-06 · wykonawca · F9-T8 · `RoomManager`: `snapshotThrottleMs` (domyślnie 250): pierwsza komenda po przerwie rozsyła snapshot od razu, kolejne w oknie łączą się w jeden zbiorczy na końcu okna; snapshot ticka zastępuje zaległy; zamknięcie pokoju anuluje timer. Timer wstrzykiwany (`setTimer`/`clearTimer`), testy na zegarze ręcznym (`src_backend/test/manualTimers.ts`). Pomiar (`roomLoad.test.ts`, 20 pokoi × 4 graczy, każdy 5 komend/s, minuta gry): wysyłka gospodarza 10,9 MB/s → 2,6 MB/s, snapshoty 21/s → 5/s na pokój; próg K6 ≤ 4 MB/s w teście. Gość: kolonia dostaje wygenerowaną nazwę (`generateLocalNames`) zamiast kodu pokoju, więc po wyjściu gra i zapis solo mają normalną nazwę. Lokalnie tylko testy zmienionych plików (ograniczenie obciążenia PC), pełny gate w CI. · —
+- 2026-12-06 · pełnomocnik · 1.0 · Użytkownik potwierdził definicję 1.0 (K1–K8) słowami „definicja 1.0 ok, kontynuuj projekty” (przekazane przez nadzorcę). Zapis: `.docs/WERSJA-1.0.md`, `ROADMAP.md`. · —
