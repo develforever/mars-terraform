@@ -15,14 +15,14 @@ Zmiana kryteriów = decyzja użytkownika (kierunek projektu).
 | K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | warunki z `HOSTING.md` §8; **zmiana sposobu (2026-12-06):** wykonanie na jednej maszynie przez tunel, przez nadzorcę, spec `e2e/k5-tunnel.spec.ts` (zob. niżej) | SPEŁNIONE (2026-12-06, wykonał nadzorca na jednej maszynie przez ngrok; z ograniczeniem niżej). Powtórka po naprawie wspólnego cyklu dnia (☀️): ZALICZONA (2026-12-06, ok. 18:20, `9be7310`) |
 | K6 | Pełny serwer (20 pokoi × 4 graczy, każdy gracz 5 komend/s): tick wszystkich pokoi p95 < 250 ms, snapshot < 256 KB, **wysyłka gospodarza ≤ 4 MB/s** | `roomLoad.test.ts` (CI) | SPEŁNIONE po F9-T8: 2,6 MB/s (przed 10,9 MB/s), p95 ticka ok. 4–6 ms |
 | K7 | Bramka jakości na `main`: lint 0 błędów i 0 ostrzeżeń, `tsc`, testy front i back, build, CI zielone | GitHub Actions | SPEŁNIONE |
-| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | PRZYGOTOWANE (2026-12-06): `1.0.0`, `CHANGELOG.md`, README i HOSTING (z instrukcją K5) aktualne; brak tagu `v1.0.0` (użytkownik; K5 zaliczone) |
+| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | SPEŁNIONE (2026-12-06): `1.0.0`, `CHANGELOG.md` z datą wydania, README i HOSTING aktualne; tag `v1.0.0` na `00e892d` utworzony i wypchnięty na polecenie użytkownika. GitHub Release: decyzja użytkownika (notatki: `.docs/release-notes-v1.0.0.md`) |
 
 ## Kolejność (decyzja z pełnomocnictwa, 2026-12-06)
 
 1. F9-T8: łączenie snapshotów + nazwa kolonii gościa (K6). Zrobione.
 2. e2e Playwright dla K1 i K2 (uruchamiane w CI na GitHubie). Zrobione.
 3. Przygotowanie K8 na gałęzi, bez tagu i bez publikacji. Zrobione.
-4. K5: test użytkownika wg `HOSTING.md` §8, potem tag `v1.0.0` (użytkownik).
+4. K5 (wykonał nadzorca na jednej maszynie, zaliczone dwukrotnie), potem tag `v1.0.0` (użytkownik). Zrobione 2026-12-06.
 
 K5 i tag `v1.0.0` należą do użytkownika.
 
