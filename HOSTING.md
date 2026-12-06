@@ -126,7 +126,8 @@ Gracz może też wejść na adres, kliknąć **🌐 Gra sieciowa** i wpisać kod
 W grze sieciowej czas liczy serwer: nie ma pauzy ani zmiany prędkości. Wszyscy gracze mają równe prawa.
 Pokój znika, gdy wyjdzie ostatni gracz albo po 30 minutach bez komend i dołączeń.
 
-Limity serwera: 4 graczy w pokoju, 20 pokoi, 120 połączeń.
+Limity serwera: 4 graczy w pokoju, 20 pokoi, 120 połączeń. Przy pełnym serwerze i maksymalnej liczbie komend serwer wysyła do ok. 3 MB/s
+(snapshoty łączone co 250 ms); przy kilku graczach to kilkadziesiąt KB/s na gracza.
 
 ## 6. Prywatność i bezpieczeństwo
 

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ServerMessage } from "../../src/domain/network/NetworkProtocol";
+import { ManualTimers } from "../test/manualTimers";
 import { createRoomMessage } from "../test/roomFixture";
 import { CLOSE_TOO_MANY_ATTEMPTS, generateRoomCode, RoomManager, type PlayerConnection } from "./RoomManager";
 
@@ -21,12 +22,19 @@ class FakeConnection implements PlayerConnection {
 }
 
 describe("RoomManager (F9-T4)", () => {
-  let now: number;
+  const clock = { now: 0 };
+  let timers: ManualTimers;
   let codes: string[];
   let manager: RoomManager;
 
   const create = (options: ConstructorParameters<typeof RoomManager>[0] = {}) =>
-    new RoomManager({ now: () => now, generateCode: () => codes.shift() ?? "MARS-ZZZZ", ...options });
+    new RoomManager({
+      now: () => clock.now,
+      generateCode: () => codes.shift() ?? "MARS-ZZZZ",
+      setTimer: timers.setTimer,
+      clearTimer: timers.clearTimer,
+      ...options,
+    });
 
   const host = (m: RoomManager = manager): FakeConnection => {
     const connection = new FakeConnection();
@@ -35,7 +43,8 @@ describe("RoomManager (F9-T4)", () => {
   };
 
   beforeEach(() => {
-    now = 1_000_000;
+    clock.now = 1_000_000;
+    timers = new ManualTimers(clock);
     codes = ["MARS-AAAA", "MARS-BBBB", "MARS-CCCC"];
     manager = create();
     vi.spyOn(console, "log").mockImplementation(() => {});
@@ -121,9 +130,78 @@ describe("RoomManager (F9-T4)", () => {
     const toggle = { type: "command", command: { type: "toggle_building_power", buildingId: "b-1" } } as const;
     for (let i = 0; i < 4; i++) manager.handleMessage(a, toggle);
     expect(a.ofType("error").map((e) => e.error)).toEqual(["rate_limited"]);
-    now += 500;
+    clock.now += 500;
     manager.handleMessage(a, toggle);
     expect(a.ofType("error")).toHaveLength(1);
+  });
+
+  describe("łączenie snapshotów po komendach (F9-T8)", () => {
+    const toggle = { type: "command", command: { type: "toggle_building_power", buildingId: "b-1" } } as const;
+
+    it("pierwsza komenda po przerwie: snapshot od razu", () => {
+      const a = host();
+      manager.handleMessage(a, toggle);
+      expect(a.ofType("snapshot")).toHaveLength(1);
+      expect(timers.size).toBe(0);
+    });
+
+    it("komendy w oknie 250 ms dają jeden zbiorczy snapshot z końcowym stanem", () => {
+      const a = host();
+      manager.handleMessage(a, toggle);
+      clock.now += 50;
+      manager.handleMessage(a, toggle);
+      clock.now += 50;
+      manager.handleMessage(a, toggle);
+      expect(a.ofType("snapshot")).toHaveLength(1);
+
+      timers.advanceTo(clock.now + 149);
+      expect(a.ofType("snapshot")).toHaveLength(1);
+      timers.advanceTo(clock.now + 1);
+      const snapshots = a.ofType("snapshot");
+      expect(snapshots).toHaveLength(2);
+      // Trzy przełączenia: wyłączony → włączony → wyłączony.
+      expect(snapshots.at(-1)?.state.placed[0].disabled).toBe(true);
+    });
+
+    it("snapshot ticka zastępuje zaplanowany snapshot zbiorczy", () => {
+      const a = host();
+      manager.handleMessage(a, toggle);
+      clock.now += 10;
+      manager.handleMessage(a, toggle);
+      expect(timers.size).toBe(1);
+      manager.tickAll();
+      expect(timers.size).toBe(0);
+      timers.advanceTo(clock.now + 1000);
+      expect(a.ofType("snapshot").map((s) => s.state.tick)).toEqual([0, 1]);
+    });
+
+    it("komenda tuż po ticku czeka do końca okna", () => {
+      const a = host();
+      manager.tickAll();
+      clock.now += 100;
+      manager.handleMessage(a, toggle);
+      expect(a.ofType("snapshot")).toHaveLength(1);
+      timers.advanceTo(clock.now + 150);
+      expect(a.ofType("snapshot")).toHaveLength(2);
+    });
+
+    it("zamknięcie pokoju anuluje zaplanowany snapshot", () => {
+      const a = host();
+      manager.handleMessage(a, toggle);
+      manager.handleMessage(a, toggle);
+      expect(timers.size).toBe(1);
+      manager.handleMessage(a, { type: "leave_room" });
+      expect(timers.size).toBe(0);
+      expect(manager.roomCount).toBe(0);
+    });
+
+    it("snapshotThrottleMs = 0: snapshot po każdej komendzie (jak F9-T4)", () => {
+      manager = create({ snapshotThrottleMs: 0 });
+      const a = host();
+      for (let i = 0; i < 3; i++) manager.handleMessage(a, toggle);
+      expect(a.ofType("snapshot")).toHaveLength(3);
+      expect(timers.size).toBe(0);
+    });
   });
 
   it("tick liczy symulację i rozsyła snapshot", () => {
@@ -136,7 +214,7 @@ describe("RoomManager (F9-T4)", () => {
 
   it("zamyka pokój po czasie bezczynności (D7: 30 min)", () => {
     const a = host();
-    now += 30 * 60 * 1000 + 1;
+    clock.now += 30 * 60 * 1000 + 1;
     manager.tickAll();
     expect(a.last()).toEqual({ type: "room_closed", reason: "idle" });
     expect(manager.roomCount).toBe(0);

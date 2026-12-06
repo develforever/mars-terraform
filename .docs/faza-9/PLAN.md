@@ -81,7 +81,7 @@ Zgodnie z D19 autor nie utrzymuje żadnego serwera. Grę sieciową uruchamia **g
   Tunel daje https, więc `wss` działa bez zmian w kodzie i CSP. Gospodarz udostępnia link: adres tunelu + kod pokoju.
   IP graczy widzi wtedy dostawca tunelu wybrany przez gospodarza (informacja w instrukcji i w `/privacy`).
 
-### D9 (odłożone): katalog serwerów
+### D9: katalog serwerów (2026-12-06: wariant A, brak katalogu; przegląd, gdy gracze zgłoszą potrzebę)
 
 Opcjonalny, osobny projekt (np. `mars-terraform-directory`): serwery gospodarzy zgłaszają się heartbeatem,
 gra pokazuje listę otwartych pokoi. **Decyzja dopiero po F9-T7** (gdy będzie wiadomo, czy jest popyt i kto go utrzymuje).

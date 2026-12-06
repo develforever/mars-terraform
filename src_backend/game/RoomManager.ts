@@ -38,7 +38,16 @@ export interface RoomManagerOptions {
   readonly commandBurst: number;
   /** Nieudane próby dołączenia na połączenie, po których połączenie jest zamykane (ochrona kodów pokoi). */
   readonly maxFailedJoins: number;
+  /**
+   * Najkrótszy odstęp między snapshotami pokoju po komendach (F9-T8). Pierwsza komenda po przerwie rozsyła snapshot
+   * od razu; kolejne w tym oknie są łączone w jeden snapshot na końcu okna. Snapshot ticka resetuje okno.
+   * 0 = snapshot po każdej komendzie (zachowanie F9-T4).
+   */
+  readonly snapshotThrottleMs: number;
   readonly now?: () => number;
+  /** Planowanie opóźnionego snapshotu (domyślnie `setTimeout`); testy podają zegar ręczny. */
+  readonly setTimer?: (callback: () => void, delayMs: number) => unknown;
+  readonly clearTimer?: (handle: unknown) => void;
   readonly generateCode?: () => string;
   readonly createRng?: () => Rng;
 }
@@ -50,6 +59,7 @@ export const DEFAULT_ROOM_MANAGER_OPTIONS: RoomManagerOptions = {
   commandsPerSecond: 5,
   commandBurst: 10,
   maxFailedJoins: 5,
+  snapshotThrottleMs: 250,
 };
 
 /** Kod zamknięcia WebSocket dla połączenia, które przekroczyło limit prób dołączenia (zakres 4000-4999 = aplikacja). */
@@ -78,6 +88,10 @@ interface Room {
   readonly players: Map<string, RoomPlayer>;
   state: RoomGameState;
   lastActivity: number;
+  /** Czas ostatniego rozesłanego snapshotu (komenda albo tick). */
+  lastSnapshotAt: number;
+  /** Zaplanowany snapshot łączący komendy z bieżącego okna. */
+  pendingSnapshot: unknown;
 }
 
 interface ConnectionInfo {
@@ -93,6 +107,8 @@ export class RoomManager {
   private readonly now: () => number;
   private readonly generateCode: () => string;
   private readonly createRng: () => Rng;
+  private readonly setTimer: (callback: () => void, delayMs: number) => unknown;
+  private readonly clearTimer: (handle: unknown) => void;
   private readonly rooms = new Map<string, Room>();
   private readonly connections = new Map<PlayerConnection, ConnectionInfo>();
 
@@ -101,6 +117,8 @@ export class RoomManager {
     this.now = this.options.now ?? Date.now;
     this.generateCode = this.options.generateCode ?? generateRoomCode;
     this.createRng = this.options.createRng ?? createRandomRng;
+    this.setTimer = this.options.setTimer ?? ((callback, delayMs) => setTimeout(callback, delayMs));
+    this.clearTimer = this.options.clearTimer ?? ((handle) => clearTimeout(handle as ReturnType<typeof setTimeout>));
   }
 
   get roomCount(): number {
@@ -196,7 +214,16 @@ export class RoomManager {
       this.sendError(connection, "bad_message");
       return;
     }
-    const room: Room = { code, hexGrid, rng: this.createRng(), players: new Map(), state, lastActivity: this.now() };
+    const room: Room = {
+      code,
+      hexGrid,
+      rng: this.createRng(),
+      players: new Map(),
+      state,
+      lastActivity: this.now(),
+      lastSnapshotAt: Number.NEGATIVE_INFINITY,
+      pendingSnapshot: null,
+    };
     this.rooms.set(code, room);
     console.log(`[game] room created (rooms: ${this.rooms.size})`);
     this.addPlayer(room, connection, info, nickname);
@@ -259,7 +286,7 @@ export class RoomManager {
     }
     room.state = result.state;
     room.lastActivity = this.now();
-    this.broadcastSnapshot(room);
+    this.scheduleSnapshot(room);
   }
 
   private leaveRoom(info: ConnectionInfo): void {
@@ -289,6 +316,7 @@ export class RoomManager {
   }
 
   private removeRoom(room: Room, reason: RoomClosedReason | "empty" = "empty"): void {
+    this.cancelPendingSnapshot(room);
     this.rooms.delete(room.code);
     console.log(`[game] room closed: ${reason} (rooms: ${this.rooms.size})`);
   }
@@ -316,7 +344,30 @@ export class RoomManager {
     return [...room.players.values()].map(({ id, nickname }) => ({ id, nickname }));
   }
 
+  /** Snapshot po komendzie: od razu, jeśli okno minęło; inaczej jeden zbiorczy na końcu okna. */
+  private scheduleSnapshot(room: Room): void {
+    if (room.pendingSnapshot !== null) return;
+    const wait = room.lastSnapshotAt + this.options.snapshotThrottleMs - this.now();
+    if (wait <= 0) {
+      this.broadcastSnapshot(room);
+      return;
+    }
+    room.pendingSnapshot = this.setTimer(() => {
+      room.pendingSnapshot = null;
+      if (this.rooms.get(room.code) === room) this.broadcastSnapshot(room);
+    }, wait);
+  }
+
+  private cancelPendingSnapshot(room: Room): void {
+    if (room.pendingSnapshot === null) return;
+    this.clearTimer(room.pendingSnapshot);
+    room.pendingSnapshot = null;
+  }
+
+  /** Rozsyła bieżący stan; zastępuje zaplanowany snapshot zbiorczy. */
   private broadcastSnapshot(room: Room): void {
+    this.cancelPendingSnapshot(room);
+    room.lastSnapshotAt = this.now();
     this.broadcast(room, { type: "snapshot", state: toSnapshot(room.state) });
   }
 
