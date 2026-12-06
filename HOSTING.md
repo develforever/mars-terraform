@@ -154,3 +154,30 @@ Pełna informacja dla graczy: strona `/privacy` w grze.
 | „Utracono połączenie z serwerem gry” | Serwer lub tunel został zatrzymany albo zerwał się internet. Gra trwa dalej solo; po ponownym starcie utwórz nowy pokój. |
 | Połączenie odrzucone (403) przez nietypowe proxy | Proxy zmienia nagłówek `Host` i nie wysyła `X-Forwarded-Host`. Dopisz adres strony do `cors_origins` w `.env`, np. `cors_origins=https://gra.example.org`. |
 | „Pokój jest pełny” / „Serwer gry jest pełny” | Limit 4 graczy na pokój albo 20 pokoi na serwer. |
+
+## 8. Test przed wydaniem 1.0 (K5): gra przez tunel na 2 urządzeniach
+
+Ostatni test przed tagiem `v1.0.0` (kryterium K5 w `.docs/WERSJA-1.0.md`). Robi go właściciel projektu na własnych urządzeniach.
+
+**Potrzebne:** komputer z repozytorium (gospodarz) i drugie urządzenie z przeglądarką (laptop albo telefon),
+**podłączone do innej sieci** niż gospodarz (np. telefon na danych komórkowych, bez Wi-Fi), żeby ruch szedł przez internet, a nie przez LAN.
+Na komputerze gospodarza zainstaluj `cloudflared` (punkt 4, np. `winget install --id Cloudflare.cloudflared`).
+
+1. Na komputerze gospodarza: `npm run host` i poczekaj na baner z portem (domyślnie 3000).
+2. W drugim oknie: `cloudflared tunnel --url http://localhost:3000` i skopiuj adres `https://….trycloudflare.com`.
+   Sprawdź go: `npm run smoke -- https://….trycloudflare.com` (wynik: `OK`).
+3. Na komputerze gospodarza otwórz **adres tunelu** (nie `localhost`) w przeglądarce, rozpocznij grę, kliknij
+   **🌐 Zaproś → Utwórz pokój → Kopiuj link** i wyślij link na drugie urządzenie.
+4. Na drugim urządzeniu otwórz link, wpisz pseudonim i dołącz. Postaw budynek na jednym urządzeniu, a na drugim
+   włącz/wyłącz zasilanie innego budynku. Graj kilka minut.
+5. Na drugim urządzeniu kliknij **Opuść**, a potem zatrzymaj serwer u gospodarza (Ctrl+C).
+
+**Zaliczone, gdy:**
+- smoke test w kroku 2 kończy się `OK`;
+- gość dołączył linkiem, a obaj gracze widzą tę samą listę graczy;
+- zmiana zrobiona na jednym urządzeniu pojawia się na drugim w ciągu ok. 1 s, w obie strony;
+- po kilku minutach nie ma rozjazdu (te same budynki i zasoby u obu, przy tej samej liczbie ticków);
+- po **Opuść** i po zatrzymaniu serwera gra na obu urządzeniach toczy się dalej solo z komunikatem, bez białego ekranu.
+
+Wynik (data, urządzenia, zaliczone / co nie działało) wpisz w `.docs/faza-9/QUEUE.md` w dzienniku; przy błędzie
+dołącz zrzut ekranu i komunikat z konsoli przeglądarki.

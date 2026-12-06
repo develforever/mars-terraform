@@ -98,10 +98,10 @@ Kryteria K1–K8: `.docs/WERSJA-1.0.md`. Potwierdzone przez użytkownika słowam
 - [x] K2 Zapis/odczyt kolonii i plik zapisu w przeglądarce (`e2e/k2-saves.spec.ts`, CI).
 - [x] K3 Generator → JSON v2.0 → gra w `/mars`.
 - [x] K4 Kooperacja 2–4 graczy w LAN.
-- [ ] K5 Kooperacja przez tunel na 2 urządzeniach (test użytkownika).
+- [ ] K5 Kooperacja przez tunel na 2 urządzeniach (test użytkownika, instrukcja: `HOSTING.md` §8).
 - [x] K6 Pełny serwer 20×4: tick p95 < 250 ms, snapshot < 256 KB, wysyłka gospodarza ≤ 4 MB/s (pomiar 2,6 MB/s).
 - [x] K7 Bramka jakości i CI zielone na `main`.
-- [ ] K8 Wydanie: `1.0.0`, `CHANGELOG.md`, aktualne README/HOSTING; tag `v1.0.0` = użytkownik.
+- [ ] K8 Wydanie: `1.0.0`, `CHANGELOG.md`, aktualne README/HOSTING (przygotowane); tag `v1.0.0` = użytkownik po K5.
 
 ---
 
