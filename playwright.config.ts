@@ -17,7 +17,8 @@ export default defineConfig({
   },
   // Jak `npm run dev`: serwer Node (`/api/health`, `/ws`) + Vite dev (store i fikstury są wystawione tylko w trybie dev).
   // Bez serwera Node proxy Vite odpowiada 500 na `/api/health`, a strażnik konsoli słusznie to zgłasza.
-  webServer: [
+  // K5 (`e2e/k5-tunnel.spec.ts`) idzie przeciw serwerowi gry za tunelem (`K5_BASE_URL`): bez lokalnych serwerów dev.
+  webServer: process.env.K5_BASE_URL ? undefined : [
     {
       command: "npx tsx --tsconfig src_backend/tsconfig.json src_backend/index.ts",
       url: "http://localhost:3000/api/health",

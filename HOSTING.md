@@ -181,3 +181,20 @@ Na komputerze gospodarza zainstaluj `cloudflared` (punkt 4, np. `winget install 
 
 Wynik (data, urządzenia, zaliczone / co nie działało) wpisz w `.docs/faza-9/QUEUE.md` w dzienniku; przy błędzie
 dołącz zrzut ekranu i komunikat z konsoli przeglądarki.
+
+### Wariant automatyczny na jednym komputerze
+
+Te same warunki sprawdza `e2e/k5-tunnel.spec.ts`: dwie niezależne przeglądarki (gospodarz i gość) na tym samym
+komputerze, ruch przez tunel. Nie zastępuje testu na telefonie ani w innej sieci (ten sam komputer i łącze).
+
+1. `npm run host`, a w drugim oknie tunel, np. `ngrok http 3000` (adres `https://….ngrok-free.app`).
+2. W trzecim oknie (PowerShell):
+
+```powershell
+$env:K5_BASE_URL = "https://….ngrok-free.app"; $env:K5_STOP_SECONDS = "90"; npx playwright test e2e/k5-tunnel.spec.ts
+```
+
+`K5_PLAY_SECONDS` zmienia czas gry przed sprawdzeniem rozjazdu (domyślnie 150 s). Gdy test wypisze
+`[K5] Zatrzymaj teraz serwer gry`, zatrzymaj `npm run host` (Ctrl+C) w ciągu `K5_STOP_SECONDS`. Bez
+`K5_STOP_SECONDS` test kończy się po wyjściu gościa. Bez zainstalowanych przeglądarek Playwright można wskazać
+istniejący Chromium zmienną `PW_CHROMIUM_PATH`.
