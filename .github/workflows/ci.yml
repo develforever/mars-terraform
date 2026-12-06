@@ -1,5 +1,6 @@
 # CI — Faza 8, T8 (decyzja D5 = tak).
 # verify:     lint + typy (front i backend) + testy (front i backend) + build.
+# e2e:        testy Playwright w przeglądarce (K1/K2 definicji 1.0).
 # Bez sekretów repo: wszystkie wartości env są jawnymi, testowymi atrapami.
 name: CI
 
@@ -56,3 +57,36 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # K1/K2 (definicja 1.0): testy e2e w przeglądarce (Playwright, Chromium z SwiftShader). Serwery startuje
+  # `playwright.config.ts` (`webServer`: serwer Node + Vite dev), więc job nie potrzebuje osobnych kroków.
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E
+        run: npx playwright test
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

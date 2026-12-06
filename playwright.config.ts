@@ -9,16 +9,36 @@ export default defineConfig({
   fullyParallel: true,
   retries: 0,
   workers: 1,
+  // CI: wyniki i ślad przy błędzie; lokalnie bez ponowień.
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: "http://localhost:5174",
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
+  // Jak `npm run dev`: serwer Node (`/api/health`, `/ws`) + Vite dev (store i fikstury są wystawione tylko w trybie dev).
+  // Bez serwera Node proxy Vite odpowiada 500 na `/api/health`, a strażnik konsoli słusznie to zgłasza.
+  webServer: [
+    {
+      command: "npx tsx --tsconfig src_backend/tsconfig.json src_backend/index.ts",
+      url: "http://localhost:3000/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+    {
+      command: "npm run dev:front -- --strictPort",
+      url: "http://localhost:5174",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+    },
+  ],
   projects: [
     {
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
         launchOptions: {
+          // Lokalnie można wskazać już zainstalowany Chromium (bez `playwright install`); CI instaluje własny.
+          executablePath: process.env.PW_CHROMIUM_PATH || undefined,
           args: [
             "--use-gl=angle",
             "--use-angle=swiftshader",
