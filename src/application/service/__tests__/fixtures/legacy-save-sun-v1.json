@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "timestamp": 1790000000000,
+  "colonyName": "Stara Kolonia",
+  "currentScenarioId": null,
+  "mapSeed": 42,
+  "currentMapData": null,
+  "difficulty": "normal",
+  "gameMode": "exploration",
+  "resources": {
+    "o2": 5,
+    "power": 8,
+    "water": 6,
+    "biomass": 3,
+    "minerals": 60
+  },
+  "capacity": {
+    "power": 20,
+    "water": 20,
+    "biomass": 20,
+    "minerals": 200
+  },
+  "placed": [
+    {
+      "id": "colony-center-hab",
+      "definitionId": "hab",
+      "position": {
+        "x": 23.4,
+        "y": 1.2,
+        "z": -1.0392304845413272
+      },
+      "condition": 100,
+      "level": 1
+    }
+  ],
+  "weather": {
+    "type": "clear",
+    "intensity": 0,
+    "remainingTicks": 0,
+    "cooldownTicks": 180
+  },
+  "terraforming": 0,
+  "o2Accumulated": 0,
+  "sun": 0.73,
+  "researchPoints": 0,
+  "unlockedTechs": [
+    "basic_structures"
+  ],
+  "tick": 95,
+  "sol": 1,
+  "aliensDefeated": 0,
+  "isEndless": false
+}
