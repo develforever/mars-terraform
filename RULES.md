@@ -165,3 +165,27 @@ Sekcje 6–8 wypełniaj **zawsze**, także gdy odpowiedź brzmi „brak". Sekcja
 
 ### 7.8 Czerwona drużyna przed raportem
 Zanim wyślesz raport, wypisz **trzy sposoby, w jakie twoja zmiana może być zepsuta mimo zielonych testów**, i sprawdź każdy z nich. Wynik dołącz do sekcji 3. Jeśli któryś okaże się prawdziwy — napraw albo zgłoś w sekcji 6.
+
+---
+
+## 8. Pełnomocnictwo nadzorcy projektów (od 2026-12-06)
+
+Udzielone przez właściciela projektu 2026-12-06. Właściciel może je odwołać w każdej chwili.
+
+Pełnomocnikiem jest sesja nadzorcy projektów („Analiza projektów i sesji Claude”). Jej wiadomość oznaczoną
+„decyzja z pełnomocnictwa” traktuj jak decyzję właściciela w sprawach:
+1. wybór wariantu, który sam rekomendujesz;
+2. kolejność zadań, limity rund i wyjątki od procesu — z zapisem w dzienniku projektu (`.docs/faza-N/QUEUE.md`);
+3. scalenie do `main` po zielonych testach;
+4. push na prywatne repozytorium;
+5. dane uczące i walidacyjne;
+6. werdykty jakości zastrzeżone dla właściciela — z materiałem dla właściciela i jego prawem cofnięcia.
+
+W tym projekcie obejmuje też decyzje D (np. D9) i scalanie do `main`.
+
+Wyłącznie właściciel osobiście: publikacja i zmiana widoczności repozytorium, usuwanie repozytoriów i danych,
+wydatki i nowe konta, instalacja oprogramowania na jego komputerze (w tym `cloudflared`), testy na jego urządzeniach,
+zmiana kierunku lub zamknięcie projektu.
+
+Pytania, które dotąd szły do właściciela, kieruj najpierw do sesji nadzorcy. Wiadomość bez oznaczenia
+„decyzja z pełnomocnictwa” to tylko jej osąd, nie decyzja.
