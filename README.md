@@ -1,6 +1,6 @@
 # Mars Terraform
 
-**Version 1.0.0** (not yet released) · [Changelog](CHANGELOG.md)
+**Version 1.0.0** · [Changelog](CHANGELOG.md)
 
 Mars Terraform is an interactive 3D real-time strategy (RTS) and colony simulation game built with React 19, TypeScript, Three.js / React Three Fiber, and Node.js. 
 
@@ -49,7 +49,7 @@ The repository serves as an advanced fullstack and graphics engineering portfoli
 - **3D Graphics**: Three.js, React Three Fiber (`@react-three/fiber`), `@react-three/drei`, `@react-three/postprocessing`
 - **State Management**: Zustand (immutable updates, selector-based consumption)
 - **Styling**: TailwindCSS 4, Custom Shaders (GLSL)
-- **Testing**: Vitest, React Testing Library (692 tests), Playwright end-to-end (17 tests)
+- **Testing**: Vitest, React Testing Library (697 tests), Playwright end-to-end (17 tests)
 
 ### Backend (game server, optional)
 - **Runtime**: Node.js, Express 5, TypeScript, WebSocket (`ws`)
@@ -102,7 +102,7 @@ Co-op games run on a server started by one of the players. LAN, tunnels (Cloudfl
 
 ### Tests and Verification
 ```bash
-npm run test       # Unit tests: frontend (692) + backend (140)
+npm run test       # Unit tests: frontend (697) + backend (140)
 npm run test:e2e   # Browser end-to-end tests (Playwright, 17); starts its own dev servers
 npm run lint       # ESLint static analysis (0 errors, 0 warnings)
 npm run build      # Production build (backend bundle + client bundle)
@@ -112,7 +112,7 @@ npm run build      # Production build (backend bundle + client bundle)
 
 ## Engineering Standards
 
-- **Test Coverage**: 832 unit tests and 17 end-to-end tests, all run in CI on every pull request.
+- **Test Coverage**: 837 unit tests and 17 end-to-end tests, all run in CI on every pull request.
 - **Zero Lint Violations**: Clean ESLint configuration under strict TypeScript rules.
 - **Modal & Popover Dismiss Rule**: All modal dialogs, popovers, and inspector overlays provide an explicit `✕` close button and support backdrop click and `Escape` key dismissal.
 - **Centralized Configuration**: All environment variables and backend endpoints are accessed exclusively through `src_backend/config.ts` and frontend configuration constants.

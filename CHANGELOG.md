@@ -3,7 +3,7 @@
 All notable changes to Mars Terraform are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] — not yet released
+## [1.0.0] — 2026-12-06
 
 First complete version: solo campaign, map generator and co-op multiplayer on a server hosted by a player.
 Release criteria (K1–K8) and how each is checked: [.docs/WERSJA-1.0.md](.docs/WERSJA-1.0.md).
@@ -43,4 +43,4 @@ Release criteria (K1–K8) and how each is checked: [.docs/WERSJA-1.0.md](.docs/
 - **Behaviour change (review before tagging, can be reverted):** at game speed 4 the colony has fewer ticks without power than before. On `mid-game` over 720 ticks: 156 instead of 322 ticks with zero power, average power 34.97 instead of 30.81; on `early-eco`: 378 instead of 439, average power 4.33 instead of 5.10. Reason (owner's delegate decision, 2026-12-06): the simulation no longer depends on render clock, game speed, pause or load time; this is a determinism fix, not a balance change, and speeds 2–4 now behave like the designed speed 1. To revert: PR #30.
 
 ### Quality
-- 692 frontend and 140 backend unit tests (Vitest), 17 browser end-to-end tests (Playwright), lint with 0 errors and 0 warnings; all run in CI on every pull request.
+- 697 frontend and 140 backend unit tests (Vitest), 17 browser end-to-end tests (Playwright), lint with 0 errors and 0 warnings; all run in CI on every pull request.
