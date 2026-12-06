@@ -94,8 +94,8 @@ Konfiguracja gotowa w kodzie; wdrożenie wykonuje człowiek według runbooka [`.
 ### Wersja 1.0 — definicja wydania (obowiązuje od 2026-12-06)
 Kryteria K1–K8: `.docs/WERSJA-1.0.md`. Potwierdzone przez użytkownika słowami „definicja 1.0 ok, kontynuuj projekty”
 (2026-12-06, **przekazane przez nadzorcę**, sesja „Analiza projektów i sesji Claude”).
-- [ ] K1 Gra solo: 5 scenariuszy (e2e smoke) + 1 e2e do ekranu zwycięstwa.
-- [ ] K2 Zapis/odczyt kolonii i plik zapisu w przeglądarce (e2e).
+- [x] K1 Gra solo: 5 scenariuszy (e2e smoke) + 1 e2e do ekranu zwycięstwa (`e2e/k1-solo.spec.ts`, CI).
+- [x] K2 Zapis/odczyt kolonii i plik zapisu w przeglądarce (`e2e/k2-saves.spec.ts`, CI).
 - [x] K3 Generator → JSON v2.0 → gra w `/mars`.
 - [x] K4 Kooperacja 2–4 graczy w LAN.
 - [ ] K5 Kooperacja przez tunel na 2 urządzeniach (test użytkownika).
