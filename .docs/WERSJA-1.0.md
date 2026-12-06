@@ -12,15 +12,16 @@ Zmiana kryteriów = decyzja użytkownika (kierunek projektu).
 | K2 | Zapis i odczyt kolonii (IndexedDB) oraz eksport/import pliku zapisu działają w przeglądarce | e2e: zapis → odświeżenie → „Kontynuuj”; eksport pliku → import → ten sam stan | SPEŁNIONE (2026-12-06): `e2e/k2-saves.spec.ts` w CI |
 | K3 | Generator `/generate`: mapa z ziarna, eksport JSON v2.0, gra na tej mapie w `/mars` | testy jednostkowe round-trip v2.0 + integracja w `/mars` | SPEŁNIONE |
 | K4 | Kooperacja 2–4 graczy w LAN: pokój, dołączenie linkiem, synchronizacja komend, wyjście i powrót do solo | test w przeglądarce w LAN + `npm run smoke` (F9-T5, F9-T7) | SPEŁNIONE |
-| K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | test ręczny użytkownika wg `HOSTING.md` | BRAK (u użytkownika) |
+| K5 | Kooperacja przez tunel (Cloudflare quick tunnel albo ngrok) w przeglądarce na 2 urządzeniach | test ręczny użytkownika wg `HOSTING.md` §8 (kroki i warunki zaliczenia) | BRAK (u użytkownika) |
 | K6 | Pełny serwer (20 pokoi × 4 graczy, każdy gracz 5 komend/s): tick wszystkich pokoi p95 < 250 ms, snapshot < 256 KB, **wysyłka gospodarza ≤ 4 MB/s** | `roomLoad.test.ts` (CI) | SPEŁNIONE po F9-T8: 2,6 MB/s (przed 10,9 MB/s), p95 ticka ok. 4–6 ms |
 | K7 | Bramka jakości na `main`: lint 0 błędów i 0 ostrzeżeń, `tsc`, testy front i back, build, CI zielone | GitHub Actions | SPEŁNIONE |
-| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | BRAK (zadanie 3 bez tagu) |
+| K8 | Wydanie: wersja `1.0.0` w `package.json`, `CHANGELOG.md`, aktualne `README.md` i `HOSTING.md`, tag `v1.0.0` | przegląd PR; tag i publikacja = użytkownik | PRZYGOTOWANE (2026-12-06): `1.0.0`, `CHANGELOG.md`, README i HOSTING (z instrukcją K5) aktualne; brak tagu `v1.0.0` (użytkownik, po K5) |
 
 ## Kolejność (decyzja z pełnomocnictwa, 2026-12-06)
 
 1. F9-T8: łączenie snapshotów + nazwa kolonii gościa (K6). Zrobione.
 2. e2e Playwright dla K1 i K2 (uruchamiane w CI na GitHubie). Zrobione.
-3. Przygotowanie K8 na gałęzi, bez tagu i bez publikacji.
+3. Przygotowanie K8 na gałęzi, bez tagu i bez publikacji. Zrobione.
+4. K5: test użytkownika wg `HOSTING.md` §8, potem tag `v1.0.0` (użytkownik).
 
 K5 i tag `v1.0.0` należą do użytkownika.
