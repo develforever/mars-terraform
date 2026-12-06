@@ -91,7 +91,7 @@ describe("useNetworkStore (F9-T5)", () => {
     expect(sockets.last().sent).toHaveLength(sent);
   });
 
-  it("gość: buduje świat z danych serwera i nazywa kolonię kodem pokoju", () => {
+  it("gość: buduje świat z danych serwera i nadaje kolonii własną nazwę (nie kod pokoju)", () => {
     const joined = roomJoined("p2", ["Host", "Ania"]);
     useGameStore.getState().resetGame();
     useNetworkStore.getState().joinRoom(" mars-4k7q ", "Ania");
@@ -101,9 +101,22 @@ describe("useNetworkStore (F9-T5)", () => {
 
     const game = useGameStore.getState();
     expect(useNetworkStore.getState().isHost).toBe(false);
-    expect(game.colonyName).toBe("MARS-4K7Q");
+    expect(game.colonyName).not.toBe("");
+    expect(game.colonyName).not.toContain("MARS-4K7Q");
     expect(game.remoteCommandSink).not.toBeNull();
     expect(game.hexGrid.getAllCells()).toHaveLength(joined.type === "room_joined" ? joined.hexGrid.hexes.length : 0);
+  });
+
+  it("gość po wyjściu gra dalej solo pod nazwą kolonii, nie kodem pokoju", () => {
+    useGameStore.getState().resetGame();
+    useNetworkStore.getState().joinRoom("MARS-4K7Q", "Ania");
+    sockets.last().open();
+    sockets.last().receive(roomJoined("p2", ["Host", "Ania"]));
+    const name = useGameStore.getState().colonyName;
+    useNetworkStore.getState().leaveRoom();
+    expect(useGameStore.getState().remoteCommandSink).toBeNull();
+    expect(useGameStore.getState().colonyName).toBe(name);
+    expect(name).not.toContain("MARS-");
   });
 
   it("błąd przy dołączaniu kończy sesję z komunikatem", () => {
