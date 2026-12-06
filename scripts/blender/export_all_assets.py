@@ -4,7 +4,7 @@ scripts/blender/export_all_assets.py
 Skrypt do automatycznego batch-eksportu modeli GLB z centralnego pliku biblioteki .blend.
 
 Uruchomienie (headless):
-  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b 'C:\\Users\\robert\\Documents\\mars-terraform.blend' -P scripts/blender/export_all_assets.py
+  & 'C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe' -b "$env:USERPROFILE\\Documents\\mars-terraform.blend" -P scripts/blender/export_all_assets.py
 
 Opcjonalne argumenty:
   --output-dir="public/models/mars"
