@@ -192,8 +192,8 @@ test.describe("Dev State Fixtures E2E", () => {
   });
 
   test("5. Sekwencja 10 kolejnych wejsc przez pasek adresu (wszystkie 7 fixture'ow) w tej samej karcie", async ({ page }) => {
-    // 10 pełnych wejść do gry z renderem 3D (SwiftShader w CI) nie mieści się w domyślnych 30 s.
-    test.setTimeout(120_000);
+    // 10 pełnych wejść do gry z renderem 3D: w CI (SwiftShader) ok. 12 s każde, więc limit z zapasem.
+    test.setTimeout(240_000);
     const consoleLogs: string[] = [];
     page.on("console", (msg) => {
       consoleLogs.push(msg.text());
