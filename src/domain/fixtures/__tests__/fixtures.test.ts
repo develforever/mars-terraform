@@ -4,6 +4,7 @@ import { useGameStore } from "../../../application/store/useGameStore";
 import { savedGameSchema } from "../../../application/service/localSaveService";
 import { BUILDING_DEFINITIONS } from "../../config/buildings";
 import { BuildingService } from "../../services/BuildingService";
+import { DAY_TICKS } from "../../simulation/DayCycle";
 
 describe("State Fixtures Registry", () => {
   beforeEach(() => {
@@ -110,14 +111,20 @@ describe("State Fixtures Registry", () => {
     it("po 300 tikach alive === true i zaden zasob utrzymania nie spada do zera", () => {
       fixture.apply(useGameStore);
 
+      // Energia z paneli zależy od pory dnia (DayCycle): w nocy kolonia bez magazynów może mieć 0,
+      // więc energię sprawdzamy w każde południe, a pozostałe zasoby na końcu.
+      const noonPower: number[] = [];
       for (let i = 0; i < 300; i++) {
         useGameStore.getState().applyEconomyTick();
+        const { tick, resources } = useGameStore.getState();
+        if (tick % DAY_TICKS === DAY_TICKS / 4) noonPower.push(resources.power);
       }
 
       const state = useGameStore.getState();
       expect(state.alive).toBe(true);
       expect(state.resources.o2).toBeGreaterThan(0);
-      expect(state.resources.power).toBeGreaterThan(0);
+      expect(noonPower.length).toBeGreaterThan(0);
+      for (const power of noonPower) expect(power).toBeGreaterThan(0);
       expect(state.resources.water).toBeGreaterThan(0);
       expect(state.resources.biomass).toBeGreaterThan(0);
       expect(state.resources.minerals).toBeGreaterThan(0);
