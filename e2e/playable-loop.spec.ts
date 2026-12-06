@@ -255,7 +255,8 @@ test.describe("Playable Game Loop E2E Test", () => {
     });
 
     expect(stateAfterReload.colonyName).toBe("Reload Colony");
-    expect(stateAfterReload.minerals).toBe(stateBeforeReload.minerals);
+    // Gra tyka dalej między autozapisem a odczytem: dopuszczalne kilka ticków różnicy (ok. 0,1 minerału na tick).
+    expect(Math.abs(stateAfterReload.minerals - stateBeforeReload.minerals)).toBeLessThan(1);
     expect(stateAfterReload.placedCount).toBe(stateBeforeReload.placedCount);
 
     // Wait for at least one rendered frame and verify 3D scene rehydration

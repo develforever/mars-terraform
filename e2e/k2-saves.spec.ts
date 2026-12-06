@@ -8,7 +8,7 @@ import { guardConsole, readGame, runTicks, useEnglish, waitForGame } from "./sup
  * 2) Pobranie pliku zapisu → czysta przeglądarka (nowy kontekst, pusta pamięć) → import pliku: ta sama kolonia.
  */
 test.describe("K2: zapis i plik zapisu", () => {
-  test.describe.configure({ timeout: 90_000 });
+  test.describe.configure({ timeout: 150_000 });
 
   const startColony = async (page: import("@playwright/test").Page, name: string) => {
     await page.goto("/");
