@@ -101,7 +101,7 @@ Kryteria K1–K8: `.docs/WERSJA-1.0.md`. Potwierdzone przez użytkownika słowam
 - [x] K5 Kooperacja przez tunel: zaliczone 2026-12-06 na jednej maszynie przez ngrok (`e2e/k5-tunnel.spec.ts`, wykonał nadzorca na polecenie użytkownika); powtórka po naprawie wspólnego cyklu dnia (☀️, PR #30) zaliczona tego samego dnia.
 - [x] K6 Pełny serwer 20×4: tick p95 < 250 ms, snapshot < 256 KB, wysyłka gospodarza ≤ 4 MB/s (pomiar 2,6 MB/s).
 - [x] K7 Bramka jakości i CI zielone na `main`.
-- [ ] K8 Wydanie: `1.0.0`, `CHANGELOG.md`, aktualne README/HOSTING (przygotowane); tag `v1.0.0` = użytkownik (☀️ naprawione, K5 powtórzone: pozostał tylko tag).
+- [x] K8 Wydanie: `1.0.0` (CHANGELOG z datą 2026-12-06), aktualne README/HOSTING; tag `v1.0.0` na `00e892d` utworzony i wypchnięty 2026-12-06 na polecenie użytkownika. GitHub Release: decyzja użytkownika (notatki: `.docs/release-notes-v1.0.0.md`).
 
 ---
 
